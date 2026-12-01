@@ -1,3 +1,4 @@
+<!-- Source copy of the live policy at https://clarkestudios.com/five-hundred-site/ (repo CHIMERNAND/five-hundred-site). Edit both together. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,6 +25,7 @@
   <p class="sub">The Michigan kitchen-table card game. No ads, no analytics, no tracking.</p>
   <nav>
     <a href="#privacy">Privacy</a>
+    <a href="#nights">Game nights</a>
     <a href="#support">Support</a>
   </nav>
 
@@ -34,7 +36,7 @@
   <p>Kitchen Table: 500 &amp; Euchre has no ads, no analytics and no tracking, and we never sell or share your data. Playing against the bots and the tutorial stay on your device and send nothing anywhere. Online play uses a game account so the server can keep your tables, and you can delete it from the app at any time.</p>
 
   <h3>Your online account</h3>
-  <p>The first time you open Play with Friends, the app quietly creates an anonymous account: a random ID, with no email address or phone number. You can choose Sign in with Apple to keep your tables when you change devices. Apple then tells us only that it is you; we do not ask for your name or email from Apple.</p>
+  <p>In the full app, Sign in with Apple is the usual way to play online. The app asks on first launch and again when you open online play if you skipped it. You can tap Not now and keep playing bots, or continue online as a guest. The first time you go online the app also creates an anonymous account (a random ID; no email or phone) so the server can keep the table. Apple tells us only that it is you; we do not ask for your name or email from Apple. Find a table keys free games off your Apple account when signed in, else a device id. Playing against bots never needs an account. The App Clip never asks you to sign in and never offers a purchase — join-by-invite only.</p>
 
   <h3>What our server stores</h3>
   <p>Online tables run on our server, hosted by Supabase. For online play it stores:</p>
@@ -42,18 +44,20 @@
     <li>your account ID, and the name you choose to show at the table;</li>
     <li>the tables you sit at, and every bid, card and move in those games (each player's hand is kept private by the server);</li>
     <li>your online results, so the app can show records and rematches;</li>
+    <li>how many of your three free find-a-table games you have used, and (if needed) a short ban so abuse limits work;</li>
     <li>if you allow notifications, a device token so we can tell you when it is your turn;</li>
     <li>if you use Sign in with Apple, the token Apple gives us, kept only so we can revoke it when you delete your account;</li>
-    <li>the players you have blocked, so blocks work on every device and you are not seated with them again.</li>
+    <li>the players you have blocked, so blocks work on every device and you are not seated with them again;</li>
+    <li>if you link Full Table to your account, a StoreKit transaction id (never your payment details).</li>
   </ul>
   <p>Other players at your tables see your name, your moves and the scores, never your cards. Reactions and who is currently at the table are passed along live and not stored. Anyone with a table's code or invite link can try to join it, so share them only with the people you want at your table. There is no chat. Supabase may also process technical data such as your IP address to make the connection, under its own <a href="https://supabase.com/privacy">privacy policy</a>. Push notifications are delivered by Apple.</p>
   <p>We use this data only to run the game. It is not used for advertising, profiling or tracking.</p>
 
   <h3>What stays on your device</h3>
-  <p>The app remembers your settings (ruleset, sound, haptics, table colour), your offline play statistics, whether Full Table is unlocked, whether you have used the free table and the free Strong game, and your sign-in. This is stored only on the device and is deleted when you delete the app.</p>
+  <p>The app remembers your settings (ruleset, sound, haptics, table colour), your offline play statistics, whether Full Table is unlocked, whether you have used the free table and the free Strong game, a random device id used for free find-a-table games when you are not signed in, and your sign-in. This is stored only on the device and is deleted when you delete the app.</p>
 
   <h3>Purchases</h3>
-  <p>Full Table is a one-time purchase processed by Apple. The app only asks the App Store whether Full Table is unlocked on your Apple account and stores that yes-or-no on the device. We never receive your payment details or keep purchase records.</p>
+  <p>Full Table is a one-time purchase processed by Apple. The app asks the App Store whether Full Table is unlocked on your Apple account (including Restore Purchases) and stores that yes-or-no on the device. You can optionally link that unlock to your signed-in account; we store only a transaction id, never your payment details.</p>
 
   <h3>What we do not collect</h3>
   <p>We do not collect contacts, location, photos, microphone or camera data, the advertising identifier or payment details. The app never asks for your email address. If you report a player or write to us, your email app sends the message from your own address, and we use that address only to reply. We do not sell or share personal information.</p>
@@ -62,7 +66,7 @@
   <p>If you are signed in to Game Center, the app posts your achievements and leaderboard scores to Apple's Game Center, under Apple's privacy policy. We do not receive your Game Center details.</p>
 
   <h3>Deleting your data</h3>
-  <p>In the app, open Settings &gt; Online &gt; Delete my online data. Bots take over your seats, and your account, name, notification tokens and Apple sign-in token are deleted (the Apple token is revoked with Apple). Past results at tables you shared with others are kept for the other players but show "Former player" instead of you. Settings &gt; Reset stats clears your offline statistics, and deleting the app removes everything stored on the device. You can also email us to ask for deletion.</p>
+  <p>In the app, open Settings &gt; Online &gt; Delete my online data. Bots take over your seats, and your account, name, notification tokens, free find-a-table count and Apple sign-in token are deleted (the Apple token is revoked with Apple). Past results at tables you shared with others are kept for the other players but show "Former player" instead of you. Settings &gt; Online &gt; Sign out leaves your Apple account in place but clears the sign-in on this phone. Settings &gt; Reset stats clears your offline statistics, and deleting the app removes everything stored on the device. You can also email us to ask for deletion.</p>
 
   <h3>Children</h3>
   <p>The game has no chat and no public profiles, and online play needs no email or phone number. We do not knowingly collect personal information from children beyond the anonymous account and table name needed to play online.</p>
@@ -73,21 +77,61 @@
   <h3>Contact</h3>
   <p>Questions about privacy: <a href="mailto:support@clarkestudios.com">support@clarkestudios.com</a>.</p>
 
+  <h2 id="nights">Game nights</h2>
+  <p>Find a table is busiest when people show up together. Euchre is Mondays and Five Hundred is Thursdays, at 8:30 PM US Eastern. Holiday Card Night (both games) is every evening from December 21 through January 3.</p>
+  <p id="gn-next" class="sub">The next night is shown here in your local time.</p>
+  <p>Open the app and tap Find a table. You do not need four people: bots play the empty seats. On Home, Remind me can ping you 15 minutes ahead. The list can change without an app update, and Home always shows the current night.</p>
+
   <h2 id="support">Support</h2>
   <p>Email <a href="mailto:support@clarkestudios.com?subject=Five%20Hundred%20support">support@clarkestudios.com</a>. Say which device you are on, which mode you were playing (bots or online), and what you expected to happen.</p>
   <h3>Reporting a player</h3>
-  <p>At an online table, tap the Players button (two people) at the top, choose the person, then Report. That blocks them, so you are not seated together again, and opens an email to <a href="mailto:reports@clarkestudios.com">reports@clarkestudios.com</a>. Reports are reviewed within 24 hours. You can also write to that address directly with the table code.</p>
+  <p>At an online Five Hundred or Euchre table, tap the Players button at the top (two people in Five Hundred, labelled Players in Euchre), choose the person, then Report. That blocks them, so you are not seated together again, and opens an email to <a href="mailto:reports@clarkestudios.com">reports@clarkestudios.com</a>. Reports are reviewed within 24 hours. You can also write to that address directly with the table code.</p>
   <h3>How do I play with friends?</h3>
   <p>One person opens Play with Friends and starts a new table, then taps Invite to send a link, or reads out the code. Everyone else taps the link or joins with the code; joining is free. Empty seats are filled by bots, so two, three or four people can play. Choose "at your own pace" to play over hours or days, with a notification when it is your turn.</p>
   <p>Your first table is free for one full game. After that, rematches and new tables are part of Full Table; at a free table, anyone who has Full Table can start the rematch.</p>
   <h3>Someone dropped out of an online game</h3>
   <p>The table waits for them. Anyone at the table can let a bot play for a player who has been away a while, and the player gets the seat back when they return. Tables are saved on the server, so you can close the app and pick up later from Play with Friends &gt; Your tables.</p>
   <h3>Moving to a new phone</h3>
-  <p>Use Settings &gt; Online &gt; Sign in with Apple on the old phone, then sign in with Apple on the new one to keep your tables and records.</p>
+  <p>Use Settings &gt; Online &gt; Sign in with Apple on the old phone, then sign in with Apple on the new one to keep your tables, free find-a-table games and records.</p>
   <h3>I bought Full Table on another device</h3>
-  <p>Open Settings &gt; Full Table and tap Restore Purchases while signed in to the same Apple account.</p>
+  <p>Open Settings &gt; Full Table and tap Restore Purchases while signed in to the same Apple ID on the App Store. If you also use Sign in with Apple in the app, the unlock can be linked to your game account.</p>
   <h3>Which rules does it use?</h3>
-  <p>Michigan kitchen-table 500: 45-card deck with the joker, a five-card kitty, six is a real bid, Nello is 250 and Double Nello is 500. First team to 500 wins; a team at −500 loses. Settings &gt; How to play has the details.</p>
+  <p>Michigan kitchen-table 500: 45-card deck with the joker, a five-card kitty, a six that shows your partner your suit but never wins the bid, Nello is 250 and Double Nello is 500. First team to 500 wins; a team at −500 loses. Settings &gt; How to play has the details.</p>
 </main>
+<script>
+(function () {
+  var S = { tz: "America/New_York", lengthMin: 120,
+    weekly: [{ weekday: 1, time: "20:30", game: "euchre" }, { weekday: 4, time: "20:30", game: "fivehundred" }],
+    nightly: [{ from: "2026-12-21", to: "2027-01-03", time: "20:30", game: "both", name: "Holiday Card Night" }] };
+  function parts(ms) {
+    var p = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: S.tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = +x.value; });
+    return p;
+  }
+  function offset(ms) { var p = parts(ms); return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second) - Math.floor(ms / 1000) * 1000; }
+  function instant(y, m, d, hh, mm) { var guess = Date.UTC(y, m - 1, d, hh, mm), t = guess - offset(guess); return guess - offset(t); }
+  function label(g) { return g === "euchre" ? "Euchre" : g === "fivehundred" ? "Five Hundred" : "500 and Euchre"; }
+  var now = Date.now(), p = parts(now), best = null;
+  for (var k = -1; k <= 15; k++) {
+    var c = new Date(Date.UTC(p.year, p.month - 1, p.day + k));
+    var y = c.getUTCFullYear(), m = c.getUTCMonth() + 1, d = c.getUTCDate();
+    var ymd = y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+    var hol = S.nightly.filter(function (n) { return n.from <= ymd && ymd <= n.to; });
+    var list = hol.length ? hol : S.weekly.filter(function (w) { return w.weekday === c.getUTCDay(); });
+    list.forEach(function (e) {
+      var start = instant(y, m, d, +e.time.slice(0, 2), +e.time.slice(3));
+      var end = start + S.lengthMin * 60000;
+      if (end <= now || start > now + 14 * 864e5) return;
+      if (!best || start < best.start) best = { start: start, game: e.game, name: e.name || "", live: start <= now };
+    });
+  }
+  var el = document.getElementById("gn-next");
+  if (!el || !best) return;
+  var when = new Date(best.start).toLocaleString(undefined, { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+  el.textContent = best.live
+    ? "Game night is on now: " + (best.name || label(best.game)) + "."
+    : "Next: " + (best.name ? best.name + " (" + label(best.game) + ")" : label(best.game)) + ", " + when + ".";
+})();
+</script>
 </body>
 </html>
