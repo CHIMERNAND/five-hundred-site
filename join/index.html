@@ -25,6 +25,7 @@
   <p class="sub">Kitchen Table: 500 &amp; Euchre</p>
   <div class="code" id="code" aria-label="Table code"></div>
   <p id="open-wrap"><a class="btn" id="open" href="#">Open in the app</a></p>
+  <p id="web-wrap" hidden><a class="btn" id="web" href="https://clarkestudios.com/play/">Play in your browser</a></p>
   <p><a id="store" href="https://apps.apple.com/app/id6827233529">Get the app on the App Store</a></p>
   <p class="sub" id="how">No app yet? Install Kitchen Table: 500 &amp; Euchre from the App Store, open Play with Friends and enter the code above under Join a table.</p>
   <p class="sub"><a href="../#privacy">Privacy</a> · <a href="../#support">Support</a></p>
@@ -47,6 +48,16 @@
   if (c) {
     el.textContent = c;
     document.getElementById("open").href = "kitchentable500://join/" + c;
+    // An iPhone or iPad opens the app or its App Clip. Everything else (a computer, an Android phone) plays in the browser.
+    var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+    if (!apple) {
+      document.getElementById("web").href = "https://clarkestudios.com/play/?code=" + c;
+      document.getElementById("web-wrap").hidden = false;
+      document.getElementById("open-wrap").hidden = true;
+      document.getElementById("how").textContent = "Nothing to install and no account to make. The game opens in this browser, asks for your name and takes you to the table.";
+      document.getElementById("store").textContent = "Have an iPhone or iPad? Get the app";
+      document.getElementById("store").hidden = /Android/.test(navigator.userAgent);
+    }
   } else {
     el.textContent = "";
     document.getElementById("open-wrap").hidden = true;
